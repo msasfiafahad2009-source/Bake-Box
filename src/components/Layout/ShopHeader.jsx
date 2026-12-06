@@ -10,7 +10,7 @@ export default function ShopHeader() {
       <span className="sparkle-particle sp-4" aria-hidden="true">🌟</span>
 
       <div className="welcome-sparkle-bar">
-        ✨ Welcome to Noor&apos;s Storybook Bake Box — Warm pastries &amp; free tastings at the stall! ✨
+        ✨ Welcome to Noor&apos;s Storybook Bake Box — free tastings at the stall! ✨
       </div>
 
       <header className="shop-header">

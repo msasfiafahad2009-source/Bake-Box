@@ -76,6 +76,7 @@ function App() {
                   inStock={product.inStock}
                   left={product.left}
                   image={product.image}
+                  description={product.description}
                   onAddToCart={() => handleAddToCart(product)}
                 />
               ))}

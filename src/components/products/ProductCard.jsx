@@ -1,92 +1,67 @@
-import React from "react";
-import Badge from "./Badge";
+import { useState } from "react";
 
-function ProductCard({ name, price, inStock, left, image, onAddToCart }) {
+function ProductCard({ name, price, inStock, left, image, description }) {
+  const [qty, setQty] = useState(1);
+  const [soldOut, setSoldOut] = useState(!inStock);
+  const [showDetails, setShowDetails] = useState(false);
+  const [liked, setLiked] = useState(false);
+
+  const lineTotal = price * qty;
+
   return (
-    <article
-      className="product-card"
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        height: "100%",
-        width: "100%",
-        padding: "1rem",
-        borderRadius: "12px",
-        boxSizing: "border-box",
-        gap: "0.75rem",
-      }}
-    >
-      {image && (
-        <img
-          src={image}
-          alt={name}
-          className="product-image"
-          style={{
-            width: "100%",
-            height: "165px",
-            minHeight: "165px",
-            maxHeight: "165px",
-            objectFit: "cover",
-            borderRadius: "8px",
-            display: "block",
-          }}
-        />
-      )}
+    <div className={`bake-card ${soldOut ? "bake-card--soldout" : ""}`}>
+      <div>
+        {image && (
+          <img
+            src={image}
+            alt={name}
+            style={{
+              width: "100%",
+              height: "180px",
+              objectFit: "cover",
+              marginBottom: "0.75rem",
+            }}
+          />
+        )}
 
-      <div
-        className="product-header"
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          height: "32px",
-          gap: "0.5rem",
-        }}
-      >
-        <h3 className="product-title" style={{ margin: 0, fontSize: "1.1rem" }}>
-          {name}
+        <div className="badge-row">
+          {soldOut && <span className="tag-pill tag-soldout">Sold out</span>}
+          {!soldOut && left < 5 && (
+            <span className="tag-pill tag-low">Only {left} left!</span>
+          )}
+        </div>
+
+        <h3>
+          {name}{" "}
+          <button onClick={() => setLiked(!liked)}>
+            {liked ? "♥" : "♡"}
+          </button>
         </h3>
-        <span className="product-price" style={{ fontWeight: 600 }}>
-          Rs {price}
-        </span>
-      </div>
+        <p className="bake-price">Rs {price}</p>
 
-      <div
-        className="product-badge-slot"
-        style={{
-          height: "30px",
-          display: "flex",
-          alignItems: "center",
-        }}
-      >
-        {!inStock && <Badge text="Sold out" variant="sold-out" />}
-        {inStock && left < 5 && (
-          <span className="badge badge-low-stock">Only {left} left!</span>
+        {!soldOut && (
+          <div style={{ marginBottom: "0.75rem" }}>
+            <button onClick={() => { if (qty > 1) setQty(qty - 1); }}>-</button>
+            <span style={{ fontWeight: 700, margin: "0 0.5rem" }}>{qty}</span>
+            <button onClick={() => setQty(qty + 1)}>+</button>
+            <p style={{ marginTop: "0.4rem", fontWeight: 700 }}>
+              Line total: Rs {lineTotal}
+            </p>
+          </div>
         )}
-      </div>
 
-      <div className="product-actions" style={{ marginTop: "auto" }}>
-        {inStock ? (
-          <button
-            type="button"
-            className="add-btn"
-            onClick={onAddToCart}
-            style={{ width: "100%", height: "40px", cursor: "pointer" }}
-          >
-            Add to box
+        <button onClick={() => setShowDetails(!showDetails)}>
+          {showDetails ? "Hide details" : "Show details"}
+        </button>
+        {showDetails && <p style={{ marginTop: "0.5rem" }}>{description}</p>}
+
+        <div style={{ marginTop: "0.5rem" }}>
+          <button onClick={() => setSoldOut(!soldOut)}>
+            {soldOut ? "Back in stock" : "Mark as sold out"}
           </button>
-        ) : (
-          <button
-            type="button"
-            className="add-btn"
-            disabled
-            style={{ width: "100%", height: "40px" }}
-          >
-            Unavailable
-          </button>
-        )}
+        </div>
       </div>
-    </article>
+    </div>
   );
 }
 

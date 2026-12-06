@@ -1,4 +1,3 @@
-import React from "react";
 import { reviews } from "../../data/reviews.js";
 import ReviewCard from "./ReviewCard";
 
