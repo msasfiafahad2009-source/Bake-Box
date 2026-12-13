@@ -1,5 +1,3 @@
-import React from "react";
-
 function CartSummary({ items = [], onUpdateQuantity, onResetCart }) {
   if (items.length === 0) {
     return (
