@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from "react";
 import "./App.css";
 import ShopHeader from "./components/Layout/ShopHeader";
-import StallInfo from "./components/Layout/StallInfo";
 import Footer from "./components/Layout/Footer";
 import ProductCard from "./components/products/ProductCard";
 import ClassCard from "./components/timetable/ClassCard";
@@ -85,7 +84,6 @@ function App() {
       <ShopHeader />
 
       <main>
-        <StallInfo />
 
         {loading && (
           <p style={{ textAlign: "center", padding: "2rem" }}>
