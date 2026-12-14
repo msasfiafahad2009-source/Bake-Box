@@ -1,6 +1,17 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 
-function ProductCard({ name, price, inStock, left, image, description }) {
+function ProductCard({
+  id,
+  name,
+  price,
+  inStock = true,
+  left = 5,
+  image,
+  description,
+  inCart,
+  onToggleCart,
+}) {
   const [qty, setQty] = useState(1);
   const [soldOut, setSoldOut] = useState(!inStock);
   const [showDetails, setShowDetails] = useState(false);
@@ -32,7 +43,12 @@ function ProductCard({ name, price, inStock, left, image, description }) {
         </div>
 
         <h3>
-          {name}{" "}
+          <Link
+            to={`/product/${id}`}
+            style={{ color: "inherit", textDecoration: "none" }}
+          >
+            {name}
+          </Link>{" "}
           <button onClick={() => setLiked(!liked)}>
             {liked ? "♥" : "♡"}
           </button>
@@ -47,6 +63,14 @@ function ProductCard({ name, price, inStock, left, image, description }) {
             <p style={{ marginTop: "0.4rem", fontWeight: 700 }}>
               Line total: Rs {lineTotal}
             </p>
+          </div>
+        )}
+
+        {!soldOut && onToggleCart && (
+          <div style={{ marginBottom: "0.5rem" }}>
+            <button className="btn-primary" onClick={() => onToggleCart(id)}>
+              {inCart ? "Remove from Box" : "Add to Box"}
+            </button>
           </div>
         )}
 

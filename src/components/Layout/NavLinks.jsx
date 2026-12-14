@@ -1,12 +1,17 @@
-export default function NavLinks() {
+import { NavLink } from "react-router-dom";
+
+export default function NavLinks({ cartCount = 0 }) {
   return (
-    <nav>
-      <ul className="nav-links">
-        <li><a href="#menu">Our Treats</a></li>
-        <li><a href="#reviews">Happy Guests</a></li>
-        <li><a href="#order">My Box</a></li>
-        <li><a href="#contact">Visit Stall</a></li>
-      </ul>
+    <nav className="nav-links">
+      <NavLink to="/" end>
+        Our Treats
+      </NavLink>
+      <NavLink to="/cart">
+        My Box ({cartCount})
+      </NavLink>
+      <NavLink to="/about">
+        About
+      </NavLink>
     </nav>
   );
 }
